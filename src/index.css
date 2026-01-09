@@ -3,6 +3,7 @@
 @import "./styles/components/button.css";
 @import "./styles/components/radio.css";
 @import "./styles/components/checkbox.css";
+@import "./styles/components/slider.css";
 
 @font-face {
     font-family: Lucida-Grande;

@@ -3,6 +3,7 @@ import { useState } from "react";
 const App = () => {
   const [speed, setSpeed] = useState<string>("standard");
   const [check, setCheck] = useState<boolean>(false);
+  const [slider, setSlider] = useState<number>(50);
 
   return (
     <div className="p-2 text-sm flex flex-col gap-2">
@@ -38,6 +39,14 @@ const App = () => {
           onChange={(e) => setCheck(e.target.checked)}
         />
         <label htmlFor="checkbox-test">Gift wrap</label>
+      </div>
+      <div>
+        <input
+          type="range"
+          value={slider}
+          onChange={(e) => setSlider(+e.target.value)}
+          style={{ ["--p" as string]: `${slider}%` }}
+        />
       </div>
     </div>
   );

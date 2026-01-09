@@ -1,0 +1,69 @@
+/* Base element */
+input[type="range"]{
+    --track-h: 1.0rem;
+    --thumb-s: 1.1rem;
+
+    width: 220px;
+    height: 1.2rem;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 9999px;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Track — WebKit + Firefox (same strategy: --p) */
+input[type="range"]::-webkit-slider-runnable-track,
+input[type="range"]::-moz-range-track{
+    height: var(--track-h);
+    border-radius: 9999px;
+
+    /* Safari/Firefox-safe: avoid shorthand with /var() */
+    background-image:
+            linear-gradient(var(--on-primary), var(--on-light)),
+            linear-gradient(var(--off-primary), var(--off-light));
+    background-repeat: no-repeat, no-repeat;
+    background-size: var(--p, 0%) 100%, 100% 100%;
+    background-position: 0 0, 0 0;
+}
+
+/* Firefox “progress” overlay: make it transparent so it doesn't override our track */
+input[type="range"]::-moz-range-progress{
+    background: transparent;
+}
+
+/* Thumb — WebKit + Firefox */
+input[type="range"]::-webkit-slider-thumb,
+input[type="range"]::-moz-range-thumb{
+    width: var(--thumb-s);
+    height: var(--thumb-s);
+    border-radius: 9999px;
+    border: 1px solid var(--off-border-primary);
+
+    background-image:
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 6px),
+            radial-gradient(circle at 50% 20%, hsl(0 0% 100% / 0.25) 4px, transparent 6px),
+            linear-gradient(var(--off-primary), var(--off-light));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+/* WebKit needs this to vertically center the thumb on the track */
+input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    margin-top: calc((var(--track-h) - var(--thumb-s)) / 2);
+}
+
+/* Focus ring */
+input[type="range"]:focus-visible{
+    outline: 2px solid var(--on-primary);
+    outline-offset: 2px;
+}
+
+/* Disabled */
+input[type="range"]:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
