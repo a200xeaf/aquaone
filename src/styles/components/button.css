@@ -1,0 +1,41 @@
+button{
+    background-image:
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 10px),
+            linear-gradient(hsl(0 0% 100% / 0.25) 10px, transparent 10px),
+            radial-gradient(circle at 10px 5px, hsl(0 0% 100% / 0.25) 5px, transparent 5px),
+            radial-gradient(circle at 0px 5px,  hsl(0 0% 100% / 0.25) 5px, transparent 5px),
+
+            linear-gradient(var(--off-primary), var(--off-light));
+
+    padding: 0.2em 1.5em;
+    background-size: 100%, calc(100% - 20px), 10px 10px, 10px 10px, 100%;
+    background-position: top, top center, top left, top right, center;
+    background-repeat: no-repeat;
+    border: 0;
+    border-radius: 100vw;
+    position: relative;
+}
+
+/* pressed (on): on-primary -> on-light */
+button:active{
+    background-image:
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 10px),
+            linear-gradient(hsl(0 0% 100% / 0.25) 10px, transparent 10px),
+            radial-gradient(circle at 10px 5px, hsl(0 0% 100% / 0.25) 5px, transparent 5px),
+            radial-gradient(circle at 0px 5px,  hsl(0 0% 100% / 0.25) 5px, transparent 5px),
+            linear-gradient(var(--on-primary), var(--on-light));
+}
+
+button:active::before{
+    background: linear-gradient(var(--on-border-primary), var(--on-border-middle), var(--on-border-light));
+}
+
+button::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:-1.2px;
+    margin-inline:auto;
+    border-radius:100vw;
+    background: var(--off-border-primary);
+}

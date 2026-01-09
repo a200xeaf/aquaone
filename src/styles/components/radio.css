@@ -1,0 +1,81 @@
+/* hidden native */
+[type="radio"]{
+    position:absolute;
+    opacity:0;
+}
+
+/* Label layout */
+input[type="radio"] + label{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+    padding-left:1.6rem;
+    line-height:1.2;
+}
+
+/* border shell (off by default) */
+input[type="radio"] + label::before{
+    content:"";
+    position:absolute;
+    left:-1px;
+    top:50%;
+    width:calc(1.0rem + 2px);
+    height:calc(1.0rem + 2px);
+    transform:translateY(-50%);
+    border-radius:9999px;
+
+    /* OFF border */
+    background: var(--off-border-primary);
+}
+
+/* face (off by default) */
+input[type="radio"] + label::after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:1.0rem;
+    height:1.0rem;
+    transform:translateY(-50%);
+    border-radius:9999px;
+
+    /* OFF face */
+    background-image:
+            radial-gradient(circle at center, transparent 0 100%), /* dot off */
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 6px),
+            radial-gradient(circle at 50% 20%, hsl(0 0% 100% / 0.25) 4px, transparent 6px),
+            linear-gradient(var(--off-primary), var(--off-light));
+
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: center, top, top center, center;
+    background-repeat:no-repeat;
+}
+
+/* CHECKED (on): face + dot */
+input[type="radio"]:checked + label::after{
+    background-image:
+            radial-gradient(circle at center, #182B39 0 0.15rem, transparent 0.16rem),
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 6px),
+            radial-gradient(circle at 50% 20%, hsl(0 0% 100% / 0.25) 4px, transparent 6px),
+            linear-gradient(var(--on-primary), var(--on-light));
+}
+
+/* CHECKED (on): border shell */
+input[type="radio"]:checked + label::before{
+    background: linear-gradient(var(--on-border-primary), var(--on-border-middle), var(--on-border-light));
+}
+
+/* Focus ring */
+input[type="radio"]:focus-visible + label::after{
+    outline:2px solid var(--on-primary);
+    outline-offset:2px;
+}
+
+/* Disabled */
+input[type="radio"]:disabled + label{
+    opacity:0.5;
+    cursor:not-allowed;
+}

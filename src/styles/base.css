@@ -1,0 +1,11 @@
+:root {
+    --on-primary: hsl(213, 79%, 56%);
+    --on-light: hsl(181, 95%, 92%);
+    --on-border-primary: hsl(233, 35%, 55%);
+    --on-border-middle: #347DC5;
+    --on-border-light: hsl(0, 0%, 38%);
+
+    --off-primary: #BDBDBD;
+    --off-light: #FFFFFF;
+    --off-border-primary: #989898;
+}

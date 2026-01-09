@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./styles/base.css";
+@import "./styles/components/button.css";
+@import "./styles/components/radio.css";
+@import "./styles/components/checkbox.css";
+
+@font-face {
+    font-family: Lucida-Grande;
+    font-display: swap;
+    src: url("/src/assets/fonts/lucidagrande.ttf") format("truetype");
+}
+
+@theme {
+    --font-sans: "Lucida-Grande", sans-serif;
+}
+
+html {
+    filter: saturate(1.3); /* 1 = normal, >1 more saturated, <1 less */
+}

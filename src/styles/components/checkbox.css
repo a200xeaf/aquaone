@@ -1,0 +1,116 @@
+/* hidden native */
+[type="checkbox"]{
+    position:absolute;
+    opacity:0;
+}
+
+/* Label layout */
+input[type="checkbox"] + label{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+    padding-left:1.6rem; /* room for the box */
+    line-height:1.2;
+}
+
+/* Box = face + border (combined, so ::after is free for the check) */
+input[type="checkbox"] + label::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:1.0rem;
+    height:1.0rem;
+    transform:translateY(-50%);
+    border-radius:0.22rem;        /* rounded square */
+    box-sizing:border-box;
+    border:1px solid transparent; /* enables border-box background layer */
+
+    /* OFF face + OFF border */
+    background-image:
+        /* glass */
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 6px),
+            radial-gradient(
+                    circle at 50% -25%,
+                    hsl(0 0% 100% / 0.38) 0%,
+                    hsl(0 0% 100% / 0.18) 32%,
+                    transparent 70%
+            ),
+                /* base */
+            linear-gradient(var(--off-primary), var(--off-light)),
+                /* border */
+            linear-gradient(var(--off-border-primary), var(--off-border-primary));
+
+    background-size:
+            100% 100%,
+            140% 140%,
+            100% 100%,
+            100% 100%;
+    background-position:
+            top,
+            top center,
+            center,
+            center;
+    background-repeat:no-repeat;
+
+    /* clip so last layer becomes the border */
+    background-clip:
+            padding-box,
+            padding-box,
+            padding-box,
+            border-box;
+    background-origin:
+            padding-box,
+            padding-box,
+            padding-box,
+            border-box;
+}
+
+/* ON state (checked): swap base + border */
+input[type="checkbox"]:checked + label::before{
+    background-image:
+            linear-gradient(hsl(0 0% 100% / 0.85), transparent 6px),
+            radial-gradient(
+                    circle at 50% -25%,
+                    hsl(0 0% 100% / 0.38) 0%,
+                    hsl(0 0% 100% / 0.18) 32%,
+                    transparent 70%
+            ),
+            linear-gradient(var(--on-primary), var(--on-light)),
+            linear-gradient(var(--on-border-primary), var(--on-border-middle), var(--on-border-light));
+}
+
+/* Checkmark (extends slightly outside the box) */
+input[type="checkbox"] + label::after{
+    content:"";
+    position:absolute;
+    left:0.5rem;
+    top:50%;
+    width:0.4rem;
+    height:0.95rem;                 /* taller than the box interior */
+    transform:translateY(-80%) rotate(45deg);
+    border-right:0.16rem solid #182B39;
+    border-bottom:0.16rem solid #182B39;
+    border-radius:0.02rem;
+    display:none;                   /* instant on/off */
+    pointer-events:none;
+}
+
+input[type="checkbox"]:checked + label::after{
+    display:block;
+}
+
+/* Focus ring */
+input[type="checkbox"]:focus-visible + label::before{
+    outline:2px solid var(--on-primary);
+    outline-offset:2px;
+}
+
+/* Disabled */
+input[type="checkbox"]:disabled + label{
+    opacity:0.5;
+    cursor:not-allowed;
+}
